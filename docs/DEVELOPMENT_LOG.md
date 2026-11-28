@@ -215,6 +215,10 @@
   seta com chevron, barras, moeda). Mounts continua ferradura no vetor.
 - **245 testes passando**, selene 0/0.
 
+### Ícones finais de Shop, Fighters e Inventory
+- Shop virou carrinho de compras, Fighters um boneco simples (cabeça + ombros) e Inventory uma mochila — nos PNGs
+  (ZIP refeito) e nos ícones vetoriais do jogo.
+
 ### Números
 - 77 arquivos Luau em `src/` (~9.800 linhas), ~2.200 linhas de testes.
 

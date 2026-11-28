@@ -490,17 +490,11 @@ Drawings.power = function(d)
 end
 
 Drawings.fighters = function(d)
-	-- Fist: four fingers over the palm, thumb across (lighter), wrist below.
-	d:Box(50, 56, 64, 40, { Radius = 0.4 })
-	for i, x in { 27, 42.5, 58, 73 } do
-		d:Box(x, if i == 1 or i == 4 then 38 else 33, 14, 32, { Radius = 0.5 })
-	end
-	local gap = { Fill = "Outline", Layer = 1, Radius = 0.5 }
-	for _, x in { 34.8, 50.3, 65.5 } do
-		d:Box(x, 34, 2.6, 18, gap)
-	end
-	d:Box(44, 62, 40, 13, { Fill = "Accent", Radius = 0.5, Layer = 1 })
-	d:Box(50, 87, 38, 11, { Fill = "Accent", Radius = 0.25 })
+	-- Simple figure: round head over rounded shoulders.
+	d:Disc(50, 28, 36, {})
+	d:Clip(0, 50, 100, 92, 0, function()
+		d:Box(50, 82, 72, 64, { Radius = 0.45 })
+	end)
 end
 
 Drawings.team = function(d)
@@ -597,16 +591,17 @@ Drawings.quests = function(d)
 end
 
 Drawings.shop = function(d)
-	-- Storefront: building with a door under a striped, scalloped awning.
-	d:Box(50, 66, 72, 42, { Radius = 0.08 })
-	d:Box(50, 74, 20, 26, { Fill = "Outline", Layer = 1, Radius = 0.15 })
-	d:Box(50, 30, 88, 22, { Radius = 0.2, Layer = 2 })
-	for i, x in { 15.2, 32.6, 50, 67.4, 84.8 } do
-		d:Disc(x, 41, 17.4, { Layer = 2, Fill = if i % 2 == 0 then "Accent" else "Color" })
+	-- Shopping cart: handle, basket with slots, base bar and two wheels.
+	d:Box(15, 20, 18, 8, { Radius = 0.5 })
+	d:Box(27, 40, 8, 40, { Radius = 0.5, Rot = -14 })
+	d:Box(59, 42, 62, 32, { Radius = 0.16 })
+	local slot = { Fill = "Outline", Layer = 1, Radius = 0.5 }
+	for _, x in { 45, 59, 73 } do
+		d:Box(x, 42, 4, 20, slot)
 	end
-	local stripe = { Fill = "Accent", Layer = 3, Outline = false }
-	d:Box(32.6, 30, 17.4, 22, stripe)
-	d:Box(67.4, 30, 17.4, 22, stripe)
+	d:Box(58, 66, 58, 7, { Radius = 0.5 })
+	d:Disc(38, 81, 15, { Fill = "Accent" })
+	d:Disc(74, 81, 15, { Fill = "Accent" })
 end
 
 Drawings.worlds = function(d)
@@ -817,12 +812,13 @@ Drawings.update = function(d)
 end
 
 Drawings.inventory = function(d)
-	-- Chest: lighter lid over the body, with a clasp.
-	d:Box(50, 63, 78, 48, { Radius = 0.16 })
-	d:Box(50, 34, 84, 28, { Fill = "Accent", Radius = 0.4 })
-	d:Box(50, 47.5, 92, 3, { Fill = "Outline", Layer = 1 })
-	d:Box(50, 48, 14, 18, { Fill = "Outline", Layer = 2, Radius = 0.3 })
-	d:Box(50, 48, 4, 7, { Layer = 3, Radius = 0.5 })
+	-- Backpack: top handle, body, lighter flap with a buckle, front pocket.
+	d:Ring(50, 19, 26, 22, 6)
+	d:Box(50, 58, 64, 72, { Radius = 0.3, Layer = 1 })
+	d:Box(50, 38, 64, 28, { Fill = "Accent", Radius = 0.42, Layer = 2 })
+	d:Box(50, 52.5, 68, 3, { Fill = "Outline", Layer = 3 })
+	d:Box(50, 51, 9, 9, { Fill = "Outline", Layer = 3, Radius = 0.25 })
+	d:Box(50, 75, 36, 22, { Fill = "Accent", Radius = 0.3, Layer = 2 })
 end
 
 function Icons.Resolve(nameOrGlyph: any): string?

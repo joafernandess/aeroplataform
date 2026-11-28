@@ -80,36 +80,21 @@ C = {
     "yen": ("#FFC21A", "#FFC21A"),
 }
 
-# 1. Shop — awning (alternating tones, scalloped edge) over a shop body with a door
+# 1. Shop — shopping cart: handle, basket with cut-out slots, base bar, two wheels
 m, t = C["shop"]
-x0, x1, n = 96, 416, 4
-w = (x1 - x0) / n
-awning = f"M{x0 + 20} 108 H{x1 - 20} L{x1} 196"
-for k in range(n):
-    awning += f" A{w / 2:.1f} {w / 2:.1f} 0 0 1 {x1 - (k + 1) * w:.1f} 196"
-scallops = f"M{x1 + 8} 196"
-for k in range(n):
-    scallops += f" A{w / 2:.1f} {w / 2:.1f} 0 0 1 {x1 - (k + 1) * w:.1f} 196"
-scallops += f" L{x0 - 8} 196"
-awning += " Z"
-segs = "".join(shape(poly((x0 + 20 + k * (x1 - x0 - 40) / n, 108), (x0 + 20 + (k + 1) * (x1 - x0 - 40) / n, 108),
-                          (x0 + (k + 1) * w, 196), (x0 + k * w, 196)), t, 0) for k in (1, 3))
 icon("Icon_Shop", [
-    shape(rr(126, 220, 260, 196, 18), m),
-    shape(awning, m),
-    f'<g clip-path="url(#aw)"><clipPath id="aw"><path d="{awning}"/></clipPath>{segs}</g>',
-], cut(rr(218, 300, 76, 140, 26), 0) + cutline(scallops, 16))
+    line("M62 112 H112 L150 330 H402", m, 34),
+    shape(poly((130, 156), (446, 156), (408, 310), (160, 310)), m),
+    shape(ell(196, 410, 38, 38), t, 0),
+    shape(ell(370, 410, 38, 38), t, 0),
+], "".join(cutline(f"M{x} 192 L{x - 8} 276", 18) for x in (226, 292, 358)))
 
-# 2. Fighters — fist: four fingers over the palm, thumb across, wrist below
+# 2. Fighters — simple figure: round head over rounded shoulders
 m, t = C["fighters"]
-fingers = [(126, 150, 64, 132), (196, 124, 64, 150), (266, 130, 64, 146), (336, 160, 56, 120)]
 icon("Icon_Fighters", [
-    shape(rr(126, 220, 266, 172, 56), m),
-    *[shape(rr(x, y, w_, h, 32), m) for x, y, w_, h in fingers],
-    shape(rr(150, 286, 168, 62, 31), t),
-    shape(rr(170, 404, 176, 56, 16), t),
-], "".join(cutline(f"M{x - 3} {y + 30} V{y + 102}", 12) for x, y, *_ in fingers[1:])
-   + cutline("M156 280 H300", 10) + cutline("M120 398 H400", 16))
+    shape(ell(256, 140, 78, 78), m, 0),
+    shape("M120 452 V340 Q120 240 256 240 Q392 240 392 340 V452 Z", m),
+])
 
 # 3. Settings — 8-tooth gear with a round hole
 m, _ = C["settings"]
@@ -156,12 +141,14 @@ icon("Icon_Teleport", [
     shape(ell(CX, CY, 24, 30), m, 0),
 ], cutline(ell(CX, CY, 140, 176), 16))
 
-# 7. Inventory — chest: lid (lighter) over the body, a clasp cut out
+# 7. Inventory — backpack: top handle, body, lighter flap with a buckle, front pocket
 m, t = C["inventory"]
 icon("Icon_Inventory", [
-    shape(rr(102, 236, 308, 184, 26), m),
-    shape(rr(90, 128, 332, 112, 48), t),
-], cutline("M84 240 H428", 16) + cut(rr(226, 206, 60, 80, 20), 0) + cutline("M256 236 V254", 10).replace("#000", "#fff"))
+    line("M206 150 V122 Q206 92 236 92 H276 Q306 92 306 122 V150", m, 30),
+    shape(rr(132, 146, 248, 300, 76), m),
+    shape(rr(132, 146, 248, 124, 62), t),
+    shape(rr(184, 330, 144, 96, 30), t),
+], cutline("M120 276 H392", 16) + cut(rr(238, 254, 36, 40, 10), 0) + cutline("M184 324 H328", 12))
 
 # 8. Mounts — horse head in profile, darker mane, eye + nostril cut out
 m, t = C["mounts"]
